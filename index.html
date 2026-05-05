@@ -1,20 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>JS - Canva</title>        
-    <style>
-        #meucanva{
-            border: 1px solid #000;
-            cursor: crosshair;
-        }
-    </style>
+    <title>PaintJs</title>        
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
 </head>
 
 <body>
-    <h1>HTML + CSS</h1>
+   <header>
+    <img src="img/favicon.png" alt="">
+    <h1> Untitled - PaintJs</h1>
+    </header> 
 
-    <input type="color" id="cor">
-    <canvas id="meucanva" width="600" height="400"></canvas>
+    <main>
+        <nav>
+            <ul>
+                <li><input type="color" id="cor"></li>
+                <li><img src="img/oval.png" alt=""></li>
+                <li><img src="img/rectangle.png" alt=""></li>
+                <li><img src="img/eraser.png" alt=""></li>
+            </ul>
+            
+        </nav>
+    
+        <canvas id="meucanva" width="800" height="500"></canvas>
+    </main>
+   
 
     <script>
         const canva = document.getElementById("meucanva");
@@ -61,18 +72,18 @@
             desenhando = false;
         });
 
-function pegarcor(e){
-            //limpa a tela para a nova ação
-            ctx.clearRect(0,0,canva.width,canva.height)
+        function pegarcor(e){
+            //limpa a tela para a nova ação, não vou usar isso por enquanto, mas é uma opção
+            //ctx.clearRect(0,0,canva.width,canva.height)
             //pega o valor do input e coloca na constante
             const corSelecionada = corInput.value;
 
-            ctx.font="20px Arial";
-            ctx.fillStyle="black";
-            ctx.fillText("Cor: " + corSelecionada,20,20);
+            //ctx.font="20px Arial"; ainda não sei se vou usar isso, mas é uma opção para mostrar o hexa
+            //ctx.fillStyle="black";
+            //ctx.fillText("Cor: " + corSelecionada,55,20);
 
             ctx.fillStyle = corSelecionada;
-            ctx.fillRect(100,100,50,50);
+            ctx.fillRect(0,0,50,50);
         }
 
         //recebendo a ação de mudança do input

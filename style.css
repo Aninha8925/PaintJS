@@ -1,0 +1,77 @@
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     --rosa: #feeaed;
+     --rosaescuro: #fe8ea0;
+ }
+
+ body {
+    background-color: var(--rosa);
+ }
+
+ header {
+    background-color: var(--rosaescuro);
+    color: #ffff;
+    margin: 15px;
+    padding: 5px;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+ }
+
+ header img {
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+    background-color: #fff;
+    border-radius: 50%;
+ }
+
+ main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+ }
+
+ nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+   
+ }
+
+ ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: var(--rosaescuro) solid 5px;
+    gap: 40px;
+    list-style: none;
+    padding: 10px;
+ 
+}
+
+ input[type="color"] {
+    border:none;
+    background-color: transparent;
+ }
+
+ li * {
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+ }
+ 
+ #meucanva{
+        border: 0.5rem solid var(--rosaescuro);
+        cursor: crosshair;
+        background-color: #fff;
+            
+ }
+
+
+
