@@ -7,24 +7,34 @@
 </head>
 
 <body>
-   <header>
+    <header>
     <img src="img/favicon.png" alt="">
     <h1> Untitled - PaintJs</h1>
     </header> 
+
+    <section>
+
+    <img src="img/pig.png" alt="">
 
     <main>
         <nav>
             <ul>
                 <li><input type="color" id="cor"></li>
-                <li><img src="img/oval.png" alt=""></li>
-                <li><img src="img/rectangle.png" alt=""></li>
-                <li><img src="img/eraser.png" alt=""></li>
+
+                <!-- IDs adicionados -->
+                <li><img src="img/oval.png" alt="" id="btnOval"></li>
+                <li><img src="img/rectangle.png" alt="" id="btnRetangulo"></li>
+                <li><img src="img/eraser.png" alt="" id="btnBorracha"></li>
             </ul>
             
         </nav>
     
         <canvas id="meucanva" width="800" height="500"></canvas>
     </main>
+
+    <img src="img/pig.png" alt="">
+
+    </section>
    
 
     <script>
@@ -32,7 +42,15 @@
         const ctx = canva.getContext('2d');
         const corInput = document.getElementById("cor");
 
+        // BOTÕES
+        const btnOval = document.getElementById("btnOval");
+        const btnRetangulo = document.getElementById("btnRetangulo");
+        const btnBorracha = document.getElementById("btnBorracha");
+
         let desenhando = false;
+
+        // FERRAMENTA ATIVA
+        let ferramenta = "lapis";
 
         function pegarPosicao(event) {
             const rect = canva.getBoundingClientRect();
@@ -42,8 +60,85 @@
             };
         }
 
+        function retangulo(event){
+            const pos = pegarPosicao(event);
+            ctx.fillStyle = corInput.value;
+            ctx.fillRect(pos.x, pos.y, 100, 50);
+        }
+
+        function oval(event){
+            const pos = pegarPosicao(event);
+            ctx.fillStyle = corInput.value;
+            ctx.beginPath();
+            ctx.ellipse(pos.x, pos.y, 50, 25, 0, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+
+        function borracha(event){
+            const pos = pegarPosicao(event);
+            ctx.clearRect(pos.x - 10, pos.y - 10, 20, 20);
+        }
+
+        // MOSTRAR BOTÃO ATIVO
+        function atualizarBotoes(){
+
+            btnOval.classList.remove("ativo");
+            btnRetangulo.classList.remove("ativo");
+            btnBorracha.classList.remove("ativo");
+
+            if(ferramenta === "oval"){
+                btnOval.classList.add("ativo");
+            }
+
+            if(ferramenta === "retangulo"){
+                btnRetangulo.classList.add("ativo");
+            }
+
+            if(ferramenta === "borracha"){
+                btnBorracha.classList.add("ativo");
+            }
+        }
+
+        // ATIVAR / DESATIVAR FERRAMENTAS
+
+        btnOval.addEventListener("click", () => {
+            ferramenta = ferramenta === "oval" ? "lapis" : "oval";
+            atualizarBotoes();
+        });
+
+        btnRetangulo.addEventListener("click", () => {
+            ferramenta = ferramenta === "retangulo" ? "lapis" : "retangulo";
+            atualizarBotoes();
+        });
+
+        btnBorracha.addEventListener("click", () => {
+            ferramenta = ferramenta === "borracha" ? "lapis" : "borracha";
+            atualizarBotoes();
+        });
+
         // Quando começa a desenhar
         canva.addEventListener("mousedown", (e) => {
+
+            // RETÂNGULO
+            if (ferramenta === "retangulo") {
+                retangulo(e);
+                return;
+            }
+
+            // OVAL
+            if (ferramenta === "oval") {
+                oval(e);
+                return;
+            }
+
+            // BORRACHA
+            if (ferramenta === "borracha") {
+                desenhando = true;
+                borracha(e);
+                return;
+            }
+
+            // LÁPIS
             desenhando = true;
             const pos = pegarPosicao(e);
             ctx.beginPath();
@@ -54,6 +149,13 @@
         canva.addEventListener("mousemove", (e) => {
             if (!desenhando) return;
 
+            // BORRACHA
+            if (ferramenta === "borracha") {
+                borracha(e);
+                return;
+            }
+
+            // LÁPIS
             const pos = pegarPosicao(e);
             ctx.lineWidth = 3;
             ctx.lineCap = "round";
@@ -75,6 +177,7 @@
         function pegarcor(e){
             //limpa a tela para a nova ação, não vou usar isso por enquanto, mas é uma opção
             //ctx.clearRect(0,0,canva.width,canva.height)
+
             //pega o valor do input e coloca na constante
             const corSelecionada = corInput.value;
 
@@ -97,3 +200,4 @@
     </script>
 </body>
 </html>
+
